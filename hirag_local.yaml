@@ -1,0 +1,36 @@
+openai:
+  embedding_model: text-embedding-3-small
+  model: gpt-4o-mini
+  api_key: ${OPENAI_API_KEY:-""}
+  base_url: https://api.openai.com/v1
+  min_embed_interval: 0.25
+  min_chat_interval: 0.4
+  max_retries: 6
+  retry_backoff: 2.0
+
+glm:
+  model: glm-4-plus
+  api_key: ${GLM_API_KEY:-""}
+  base_url: https://open.bigmodel.cn/api/paas/v4
+  embedding_model: embedding-3
+
+deepseek:
+  model: deepseek-chat
+  api_key: ${DEEPSEEK_API_KEY:-""}
+  base_url: https://api.deepseek.com
+
+model_params:
+  openai_embedding_dim: 1536
+  glm_embedding_dim: 2048
+  max_token_size: 8192
+
+hirag:
+  working_dir: outputs_hirag/document
+  enable_llm_cache: true
+  enable_hierachical_mode: true
+  embedding_batch_num: 6
+  embedding_func_max_async: 8
+  enable_naive_rag: true
+  dataset_jsonl: datasets/document/raw_documents.jsonl
+  dataset_text: datasets/document/document.txt
+
